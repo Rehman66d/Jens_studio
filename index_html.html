@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jens Store · Sell Your Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f6f3;
+            color: #1a1816;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e8e2db;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: #b8865b;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            background: #1a1816;
+            color: #f8f6f3;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            color: #1a1816;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .header-actions a:hover {
+            color: #b8865b;
+        }
+
+        .cart-btn {
+            position: relative;
+            background: #1a1816;
+            color: #f8f6f3 !important;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600 !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .cart-btn:hover {
+            background: #b8865b !important;
+            color: #fff !important;
+        }
+
+        .cart-count {
+            background: #b8865b;
+            color: #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ===== HERO / SELL BANNER ===== */
+        .sell-hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 50px 0 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sell-hero-text {
+            flex: 1 1 400px;
+        }
+
+        .sell-hero-text .badge {
+            background: #e8e2db;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a4a3a;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .sell-hero-text h1 {
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .sell-hero-text h1 i {
+            color: #b8865b;
+            font-style: normal;
+            background: #ede7e0;
+            padding: 0 14px;
+            border-radius: 40px;
+        }
+
+        .sell-hero-text p {
+            font-size: 1.1rem;
+            color: #4d4036;
+            max-width: 480px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .sell-hero-text .stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stats div {
+            text-align: center;
+        }
+
+        .stats .num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1816;
+        }
+
+        .stats .label {
+            font-size: 0.75rem;
+            color: #7a6a5c;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sell-hero-img {
+            flex: 1 1 300px;
+            background: #ede7e0;
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sell-hero-img i {
+            font-size: 4rem;
+            color: #b8865b;
+            margin-bottom: 12px;
+        }
+
+        .sell-hero-img h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .sell-hero-img p {
+            color: #5a4a3a;
+            font-size: 0.9rem;
+        }
+
+        /* ===== PRODUCT GRID ===== */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 40px 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #b8865b;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            padding-bottom: 20px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px 20px 24px;
+            border: 1px solid #ede7e0;
+            transition: 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: #d4c5b8;
+            box-shadow: 0 16px 40px -12px rgba(26, 24, 22, 0.12);
+        }
+
+        .product-img {
+            background: #f3efe9;
+            border-radius: 20px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            color: #b8865b;
+            margin-bottom: 16px;
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-card .desc {
+            font-size: 0.85rem;
+            color: #7a6a5c;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .product-card .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .product-card .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .product-card .price small {
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: #7a6a5c;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .add-btn {
+            background: #1a1816;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .add-btn:hover {
+            background: #b8865b;
+            transform: scale(1.04);
+        }
+
+        .add-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== CART SIDEBAR ===== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: flex-end;
+            z-index: 999;
+        }
+
+        .cart-overlay.active {
+            display: flex;
+        }
+
+        .cart-panel {
+            background: #f8f6f3;
+            width: 420px;
+            max-width: 92vw;
+            height: 100%;
+            padding: 32px 28px;
+            overflow-y: auto;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.08);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(60px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .cart-panel .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .cart-panel .cart-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #4d4036;
+            transition: 0.2s;
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+            color: #b8865b;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #e8e2db;
+        }
+
+        .cart-item-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cart-item-info p {
+            font-size: 0.85rem;
+            color: #7a6a5c;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-item-actions button {
+            background: none;
+            border: 1px solid #d4c5b8;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .cart-item-actions button:hover {
+            background: #1a1816;
+            color: #fff;
+            border-color: #1a1816;
+        }
+
+        .cart-total {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #1a1816;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            background: #1a1816;
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .checkout-btn:hover {
+            background: #b8865b;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 0;
+            color: #7a6a5c;
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            color: #d4c5b8;
+            margin-bottom: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 50px;
+            padding: 32px 0 24px;
+            border-top: 1px solid #e8e2db;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #5a4a3a;
+        }
+
+        .footer a {
+            color: #5a4a3a;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: #b8865b;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 18px;
+            font-size: 1.2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 650px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .header-actions {
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .sell-hero-text .stats {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            .cart-panel {
+                width: 100%;
+                max-width: 100%;
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-store"></i> jens<span>store</span>
+        </div>
+        <div class="header-actions">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i> Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== SELL HERO ===== -->
+    <section class="sell-hero">
+        <div class="sell-hero-text">
+            <div class="badge"><i class="fas fa-bolt"></i> sell smarter with jens</div>
+            <h1>turn your <i>products</i> into profits.</h1>
+            <p>List, manage, and sell your products seamlessly. Built for creators, makers, and brands who want to scale.</p>
+            <div class="stats">
+                <div><div class="num">500+</div><div class="label">products sold</div></div>
+                <div><div class="num">97%</div><div class="label">customer love</div></div>
+                <div><div class="num">4.9★</div><div class="label">avg rating</div></div>
+            </div>
+        </div>
+        <div class="sell-hero-img">
+            <i class="fas fa-arrow-trend-up"></i>
+            <h3>start selling today</h3>
+            <p>add products, manage orders, grow your business</p>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT GRID ===== -->
+    <div class="section-title">
+        <i class="fas fa-tag"></i> featured products
+    </div>
+    <div class="product-grid" id="productGrid">
+        <!-- products will be rendered by JS -->
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div>© 2026 <strong>jens store</strong> — sell with confidence</div>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+        <div class="footer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+
+</div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-bag" style="color: #b8865b;"></i> your cart</h2>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-box-open"></i>
+                <p>Your cart is empty.<br>Add some awesome products!</p>
+            </div>
+        </div>
+        <div id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotalPrice">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-lock"></i> proceed to checkout
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== PRODUCT DATA =====
+    const products = [
+        { id: 1, name: 'Premium Wireless Headphones', desc: 'Noise cancellation, 40hr battery', price: 1499, emoji: '🎧' },
+        { id: 2, name: 'Minimalist Leather Backpack', desc: 'Handcrafted, water-resistant', price: 2499, emoji: '🎒' },
+        { id: 3, name: 'Smart Fitness Tracker', desc: 'Heart rate, sleep, GPS', price: 899, emoji: '⌚' },
+        { id: 4, name: 'Organic Cotton T-Shirt', desc: 'Soft, sustainable, unisex', price: 599, emoji: '👕' },
+        { id: 5, name: 'Ceramic Pour-Over Set', desc: 'For the perfect brew every time', price: 1299, emoji: '☕' },
+        { id: 6, name: 'Portable Bluetooth Speaker', desc: '360° sound, IPX7 waterproof', price: 1799, emoji: '🔊' },
+    ];
+
+    // ===== CART STATE =====
+    let cart = [];
+
+    // ===== RENDER PRODUCTS =====
+    function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        grid.innerHTML = '';
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-img">${p.emoji}</div>
+                <h3>${p.name}</h3>
+                <div class="desc">${p.desc}</div>
+                <div class="price-row">
+                    <span class="price">₹${p.price} <small>₹${Math.round(p.price * 1.4)}</small></span>
+                    <button class="add-btn" onclick="addToCart(${p.id})">
+                        <i class="fas fa-plus"></i> add
+                    </button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // ===== CART FUNCTIONS =====
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        const existing = cart.find(item => item.id === id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ ...product, qty: 1 });
+        }
+        updateCartUI();
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+            removeFromCart(id);
+            return;
+        }
+        updateCartUI();
+    }
+
+    function getTotalItems() {
+        return cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getTotalPrice() {
+        return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartUI() {
+        // update count badge
+        document.getElementById('cartCount').textContent = getTotalItems();
+
+        const container = document.getElementById('cartItems');
+        const footer = document.getElementById('cartFooter');
+        const totalEl = document.getElementById('cartTotalPrice');
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-box-open"></i>
+                    <p>Your cart is empty.<br>Add some awesome products!</p>
+                </div>
+            `;
+            footer.style.display = 'none';
+            return;
+        }
+
+        // render cart items
+        let html = '';
+        cart.forEach(item => {
+            html += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.emoji} ${item.name}</h4>
+                        <p>₹${item.price} × ${item.qty}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button onclick="changeQty(${item.id}, -1)">−</button>
+                        <span style="font-weight:600;min-width:20px;text-align:center;">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)">+</button>
+                        <button onclick="removeFromCart(${item.id})" style="border:none;color:#b8865b;font-size:1.1rem;">✕</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+        footer.style.display = 'block';
+        totalEl.textContent = `₹${getTotalPrice()}`;
+    }
+
+    // ===== TOGGLE CART =====
+    function toggleCart() {
+        document.getElementById('cartOverlay').classList.toggle('active');
+        // update UI when opening
+        updateCartUI();
+    }
+
+    // ===== CHECKOUT =====
+    function checkout() {
+        if (cart.length === 0) return;
+        const total = getTotalPrice();
+        alert(`✅ Order placed successfully!\nTotal: ₹${total}\nThank you for shopping at jens store!`);
+        cart = [];
+        updateCartUI();
+        toggleCart();
+    }
+
+    // ===== CLOSE CART ON OVERLAY CLICK =====
+    document.getElementById('cartOverlay').addEventListener('click', function(e) {
+        if (e.target === this) toggleCart();
+    });
+
+    // ===== INIT =====
+    renderProducts();
+    updateCartUI();
+</script>
+
+</body>
+</html>
